@@ -5,3 +5,5 @@ pyyaml
 joblib
 dvc[gdrive]==3.63.0
 pathspec<1
+PyDrive2>=1.21.3
+cryptography<44
