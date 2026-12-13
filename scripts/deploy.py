@@ -35,7 +35,7 @@ def main():
         f"Meilleure précédente : {best_acc:.4f}"
     )
 
-    if current_acc > best_acc:
+    if current_acc > best_acc or not prod_model_path.exists():
         prod_model_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(model_path, prod_model_path)
 
