@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+reports/
+
+# Google Drive credentials (never version these)
+credentials.json
+client_secret_*.json
+gdrive.env
