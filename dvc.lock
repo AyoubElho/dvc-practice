@@ -93,8 +93,8 @@ stages:
       size: 234097
     - path: scripts/deploy.py
       hash: md5
-      md5: dd49c6a55d64074faf3f4058cd20cf90
-      size: 1711
+      md5: f33bd0cff6284f5a19be1ce76b72ab07
+      size: 1743
     outs:
     - path: metrics/best_metrics.json
       hash: md5
