@@ -31,6 +31,31 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Validate Google Drive service account key
+        env:
+          GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          raw = os.environ.get("GDRIVE_CREDENTIALS_DATA")
+          if not raw:
+              raise SystemExit("Missing GDRIVE_CREDENTIALS_DATA repository secret")
+          try:
+              credentials = json.loads(raw)
+          except json.JSONDecodeError:
+              raise SystemExit("GDRIVE_CREDENTIALS_DATA must contain valid JSON") from None
+          if credentials.get("type") != "service_account":
+              raise SystemExit(
+                  "GDRIVE_CREDENTIALS_DATA must contain a Google service account "
+                  "key, not an OAuth client secret"
+              )
+          if not {"client_email", "private_key", "token_uri"} <= credentials.keys():
+              raise SystemExit("The service account key is missing required fields")
+          print("Google Drive service account key format is valid")
+          PY
+
       - name: Pull DVC outputs from Google Drive
         env:
           GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
