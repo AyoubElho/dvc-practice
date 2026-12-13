@@ -2,4 +2,4 @@
     remote = gdriveremote
 ['remote "gdriveremote"']
     url = gdrive://15TjVHS53-X6Mp4xzpVZVOQK8Vv10VXFv
-    gdrive_use_service_account = true
+    gdrive_use_service_account = false
