@@ -1,6 +1,6 @@
 # requirements.txt
 pandas
-scikit-learn
+scikit-learn==1.10.0
 pyyaml
 joblib
 dvc[gdrive]==3.63.0

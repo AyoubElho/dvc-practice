@@ -4,6 +4,8 @@ Iris MLOps pipeline managed with DVC. The pipeline downloads the dataset, prepar
 
 ## Run locally
 
+Use Python 3.12 so the scikit-learn version matches the saved production model.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -23,3 +25,7 @@ The remote folder is in a personal Google **My Drive**. Google service accounts 
 4. Rerun the `main` workflow. Its validation step checks the credential format before `dvc pull`.
 
 If the custom Google OAuth app is **External / Testing**, Google expires its refresh tokens after seven days. Publish the OAuth app or use a production OAuth client before relying on this secret for long-running CI; then authorize again and replace the secret with the new DVC user credentials.
+
+## Docker image
+
+The GitHub Actions image job pulls `models/production_model.pkl` before building the image. For a local build, run `dvc pull models/production_model.pkl` first, then `docker build -t iris-production .`. The container's default command runs `dvc pull && dvc repro`, so pass `GDRIVE_CREDENTIALS_DATA` to `docker run` at runtime. The credential is excluded from the image build context.
