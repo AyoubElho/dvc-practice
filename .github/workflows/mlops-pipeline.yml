@@ -93,7 +93,7 @@ jobs:
         env:
           GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
         run: |
-          pip install "dvc[gdrive]==3.63.0" "pathspec<1"
+          pip install -r requirements.txt
           dvc pull models/production_model.pkl
 
       - name: Log in to GitHub Container Registry
